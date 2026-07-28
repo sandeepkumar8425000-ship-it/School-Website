@@ -1,0 +1,37 @@
+backend:
+  name: git-gateway
+  branch: main # ya aapka default git branch (jaise 'master')
+
+media_folder: "images/uploads" # Images jahan upload hongi
+public_folder: "/images/uploads"
+
+collections:
+  - name: "notices"
+    label: "Notice Board"
+    folder: "content/notices"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Full Details", name: "body", widget: "markdown" }
+
+  - name: "gallery"
+    label: "Photo Gallery"
+    folder: "content/gallery"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Image", name: "image", widget: "image" }
+
+  - name: "pages"
+    label: "Pages Content"
+    files:
+      - file: "content/settings.json"
+        label: "Site Settings & Announcements"
+        name: "settings"
+        fields:
+          - { label: "Top Notice Ticker", name: "ticker", widget: "string" }
+          - { label: "School Phone", name: "phone", widget: "string" }
+          - { label: "School Email", name: "email", widget: "string" }
